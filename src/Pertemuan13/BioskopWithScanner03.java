@@ -27,25 +27,45 @@ public class BioskopWithScanner03 {
             switch (menu) {
 
                 case 1:
-                    System.out.print("Masukkan nama: ");
-                    nama = sc.nextLine();
+                    while (true) {
 
-                    System.out.print("Masukkan baris: ");
-                    baris = sc.nextInt();
+                        System.out.print("Masukkan baris: ");
+                        baris = sc.nextInt();
 
-                    System.out.print("Masukkan kolom: ");
-                    kolom = sc.nextInt();
-                    sc.nextLine();
+                        System.out.print("Masukkan kolom: ");
+                        kolom = sc.nextInt();
+                        sc.nextLine();
 
-                    if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
+                        if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
 
-                        System.out.println("Nomor baris atau kolom tidak tersedia!");
+                            System.out.println(
+                                "Nomor baris atau kolom tidak tersedia!"
+                            );
 
-                    } else {
+                            continue;
+                        }
+
+                        if (penonton[baris - 1][kolom - 1] != null) {
+
+                            System.out.println(
+                                "Kursi sudah terisi penonton lain!"
+                            );
+
+                            System.out.println(
+                                "Silakan masukkan baris dan kolom kembali."
+                            );
+
+                            continue;
+                        }
+
+                        System.out.print("Masukkan nama: ");
+                        nama = sc.nextLine();
 
                         penonton[baris - 1][kolom - 1] = nama;
 
                         System.out.println("Data berhasil disimpan!");
+
+                        break;
                     }
 
                     break;
