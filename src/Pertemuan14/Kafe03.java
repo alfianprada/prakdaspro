@@ -5,8 +5,19 @@ import java.util.Scanner;
 public class Kafe03 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-         Menu("Andi", true, 15);
-        
+         System.out.print("Masukkan nama pelanggan: ");
+        String nama = sc.nextLine();
+
+        System.out.print("Apakah pelanggan member? (y/n): ");
+        char pilihan = sc.next().charAt(0);
+
+        boolean isMember = (pilihan == 'y' || pilihan == 'Y');
+
+        System.out.print("Masukkan jam kunjung: ");
+        int jamKunjung = sc.nextInt();
+
+        Menu(nama, isMember, jamKunjung);
+
         int totalBayar = 0;
         int pilihanMenu;
         int banyakItem;
@@ -38,8 +49,18 @@ public class Kafe03 {
 
             System.out.println("Subtotal: Rp " + subtotal);
         }
+        sc.nextLine();
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = sc.nextLine();
+        int diskon = hitungDiskon(totalBayar, kodePromo, isMember);
+        int totalAkhir = totalBayar - diskon;
 
-        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
+        System.out.println("\n===== STRUK PEMBAYARAN =====");
+        System.out.println("Nama pelanggan : " + nama);
+        System.out.println("Total harga    : Rp " + totalBayar);
+        System.out.println("Besar diskon   : Rp " + diskon);
+        System.out.println("Total bayar    : Rp " + totalAkhir);
+        System.out.println("============================");
     }
 
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
@@ -68,5 +89,21 @@ public class Kafe03 {
 
         int hargaTotal = hargaItems[pilihanMenu-1] * banyakItem;
         return hargaTotal;
+    }
+
+    public static int hitungDiskon (int total, String kodePromo, boolean isMember) {
+        int persenDiskon = 0;
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            persenDiskon = 50;
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            persenDiskon = 30;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+        if (isMember) {
+            persenDiskon += 10;
+        }
+        int nominalDiskon = (total * persenDiskon) / 100;
+        return nominalDiskon;
     }
 }
