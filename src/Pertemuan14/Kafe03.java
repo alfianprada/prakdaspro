@@ -5,14 +5,39 @@ import java.util.Scanner;
 public class Kafe03 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Menu("Andi",true,15);
+         Menu("Andi", true, 15);
+        
+        int totalBayar = 0;
+        int pilihanMenu;
+        int banyakItem;
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
+        while (true) {
+            System.out.print("\nMasukkan nomor menu (0 untuk selesai): ");
+            pilihanMenu = sc.nextInt();
 
-        int totalBayar = hitungTotalHarga03(pilihanMenu, banyakItem);
+            if (pilihanMenu == 0) {
+                break;
+            }
+
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
+
+            System.out.print("Masukkan jumlah item: ");
+            banyakItem = sc.nextInt();
+
+            if (banyakItem <= 0) {
+                System.out.println("Jumlah item tidak valid");
+                continue;
+            }
+
+            int subtotal = hitungTotalHarga03(pilihanMenu, banyakItem);
+
+            totalBayar += subtotal;
+
+            System.out.println("Subtotal: Rp " + subtotal);
+        }
 
         System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
     }
