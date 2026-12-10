@@ -5,20 +5,16 @@ import java.util.Scanner;
 public class Kafe03 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String namaPelanggan;
-        char pilihan;
-        int jamKunjung;
+        Menu("Andi",true,15);
 
-        System.out.print("Nama Pelanggan: ");
-        namaPelanggan = sc.nextLine();
-        System.out.print("Apakah sebuah member?(y/n): ");
-        pilihan = sc.next().charAt(0);
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
 
-        boolean isMember = (pilihan == 'y' || pilihan == 'Y');
+        int totalBayar = hitungTotalHarga03(pilihanMenu, banyakItem);
 
-        System.out.print("Berapakah jam kunjung anda (0-23): ");
-        jamKunjung = sc.nextInt();
-        Menu(namaPelanggan,isMember,jamKunjung);
+        System.out.println("Total harga untuk pesanan anda: Rp" + totalBayar);
     }
 
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
@@ -40,5 +36,12 @@ public class Kafe03 {
         System.out.println("6. Mie Goreng - Rp 18,000");
         System.out.println("==========================");
         System.out.println("Silahkan pilih menu yang anda inginkan.");
+    }
+
+    public static int hitungTotalHarga03(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu-1] * banyakItem;
+        return hargaTotal;
     }
 }
