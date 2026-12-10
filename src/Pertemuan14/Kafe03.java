@@ -1,6 +1,11 @@
 package Pertemuan14;
 
 public class Kafe03 {
+    public static void main(String[] args) {
+        Menu();
+        System.out.println("Total harga : "+totalHarga());
+    }
+
     public static void Menu() {
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
@@ -14,9 +19,5 @@ public class Kafe03 {
     }
     public static int totalHarga() {
         return 200000;
-    }
-    public static void main(String[] args) {
-        Menu();
-        System.out.println("Total harga : "+totalHarga());
     }
 }
