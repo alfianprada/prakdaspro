@@ -7,8 +7,18 @@ public class PengunjungCafe03 {
             System.out.println("- " + nama);
         }
     }
+    static int hitungTotalBelanja(int... harga) {
+        int total = 0;
+        for (int nilai : harga) {
+            total += nilai;
+        }
+        return total;
+    }
     public static void main(String[] args) {
-        String[] tamu = {"Ali", "Budi", "Citra"};
-        daftarPengunjung(tamu);
+        daftarPengunjung("Ali", "Budi", "Citra");
+        System.out.println();
+        System.out.println("Total 1 barang: Rp" + hitungTotalBelanja(10000));
+        System.out.println("Total 3 barang: Rp" + hitungTotalBelanja(10000, 15000, 20000));
+        System.out.println("Total 5 barang: Rp" + hitungTotalBelanja(10000, 15000, 20000, 25000, 30000));
     }
 }
